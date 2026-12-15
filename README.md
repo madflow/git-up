@@ -73,4 +73,8 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 ```
 
-The tests create disposable local repositories and do not require a Git server or internet access. This project retains PyGitUp's [MIT license](LICENSE).
+The tests create disposable local repositories and do not require a Git server or internet access.
+
+## License
+
+This Rust port is licensed under the [MIT License](LICENSE), with copyright notices retained for [PyGitUp](https://github.com/msiemens/PyGitUp) and the original [git-up](https://github.com/aanand/git-up).
