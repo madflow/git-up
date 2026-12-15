@@ -1,0 +1,19 @@
+[package]
+name = "git-up"
+version = "2.6.1"
+edition = "2021"
+rust-version = "1.88"
+description = "Fetch and rebase all tracked Git branches"
+license = "MIT"
+publish = false
+
+[dependencies]
+pep440_rs = "0.7"
+serde_json = "1"
+ureq = { version = "3", features = ["json"] }
+
+[target.'cfg(windows)'.dependencies]
+tempfile = "3"
+
+[dev-dependencies]
+tempfile = "3"
