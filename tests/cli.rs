@@ -106,7 +106,7 @@ fn cli_help_version_usage_and_repository_errors() {
     repos.config("updates.check", "false");
     assert_eq!(
         ok(up(&repos.local, &["-qV"])).trim_end(),
-        "GitUp version is: v2.6.1"
+        concat!("GitUp version is: v", env!("CARGO_PKG_VERSION"))
     );
     assert_eq!(up(&repos.local, &["--unknown"]).status.code(), Some(2));
     assert_eq!(

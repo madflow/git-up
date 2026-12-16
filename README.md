@@ -14,13 +14,21 @@ The alias only updates the branch you’re on. This tool fetches the remotes you
 
 ## Install and run
 
-With Rust 1.88+ and Git on your `PATH`:
+Download the archive for your system from [GitHub Releases](https://github.com/madflow/git-up/releases). Extract it and put `git-up` (or `git-up.exe`) on your `PATH`. Git must also be on your `PATH`; Rust is not needed for prebuilt binaries.
 
-```sh
-cargo install --path . --locked
-cd /path/to/your/repository
-git up
-```
+| System | Archive |
+| --- | --- |
+| macOS 11+, Apple Silicon | `git-up-aarch64-apple-darwin.tar.gz` |
+| Linux x86-64 (AMD64) | `git-up-x86_64-unknown-linux-gnu.tar.gz` |
+| Windows x64 | `git-up-x86_64-pc-windows-msvc.zip` |
+| Raspberry Pi OS 64-bit (`arm64`) | `git-up-aarch64-unknown-linux-gnu.tar.gz` |
+| Raspberry Pi OS 32-bit (`armhf`), ARMv7 or newer | `git-up-armv7-unknown-linux-gnueabihf.tar.gz` |
+
+Linux builds are linked against Ubuntu 22.04's glibc (2.35). Use Raspberry Pi OS Bookworm or newer. On a Pi, use `dpkg --print-architecture` to check the installed OS architecture: `uname -m` can report a 64-bit kernel even on a 32-bit OS. The original Pi 1, Zero, and Zero W use ARMv6 and aren't supported by these binaries.
+
+The release includes `SHA256SUMS`; on Linux, put it next to the downloaded archive and run `sha256sum --ignore-missing -c SHA256SUMS` to verify it. The macOS binary is not Developer ID signed or notarized, and the Windows binary is not Authenticode signed.
+
+To build from a checkout instead, use Rust 1.88+ and run `cargo install --path . --locked`. Then run `git up` from inside your repository.
 
 | Option | Effect |
 | --- | --- |
@@ -74,6 +82,17 @@ cargo test --locked
 ```
 
 The tests create disposable local repositories and do not require a Git server or internet access.
+
+### Cutting a release
+
+Update the version in `Cargo.toml` and `Cargo.lock` together and commit both. Tag that commit with the matching `vMAJOR.MINOR.PATCH` and push the tag. For example, with version `2.6.1`:
+
+```sh
+git tag -a v2.6.1 -m 'git-up v2.6.1'
+git push origin v2.6.1
+```
+
+The **Release** workflow runs the test suite on all native targets and smoke-tests ARMv7 under QEMU. It publishes only after all five archives are built. To try the builds and download the workflow artifacts without publishing, run **Actions → Release → Run workflow**.
 
 ## License
 
