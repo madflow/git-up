@@ -85,11 +85,11 @@ The tests create disposable local repositories and do not require a Git server o
 
 ### Cutting a release
 
-Update the version in `Cargo.toml` and `Cargo.lock` together and commit both. Tag that commit with the matching `vMAJOR.MINOR.PATCH` and push the tag. For example, with version `2.6.1`:
+Update the version in `Cargo.toml` and `Cargo.lock` together and commit both. Tag that commit with the matching `vMAJOR.MINOR.PATCH` and push the tag. For example, with version `0.0.1`:
 
 ```sh
-git tag -a v2.6.1 -m 'git-up v2.6.1'
-git push origin v2.6.1
+git tag -a v0.0.1 -m 'git-up v0.0.1'
+git push origin v0.0.1
 ```
 
 The **Release** workflow runs the test suite on all native targets and smoke-tests ARMv7 under QEMU. It publishes only after all five archives are built. To try the builds and download the workflow artifacts without publishing, run **Actions → Release → Run workflow**.

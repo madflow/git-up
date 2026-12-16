@@ -1,6 +1,6 @@
 [package]
 name = "git-up"
-version = "2.6.1"
+version = "0.0.1"
 edition = "2021"
 rust-version = "1.88"
 description = "Fetch and rebase all tracked Git branches"
